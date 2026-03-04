@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document Center Preview</title>
+  <style>
+    :root {
+      --border: rgba(0, 0, 0, 0.12);
+      --text: #1f2937;
+      --muted: #6b7280;
+      --bg: #f9fafb;
+      --panel: #ffffff;
+      --focus: #0f766e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 220px);
+    }
+
+    .page-width {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+
+    .document-center {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .document-center__heading {
+      margin: 0 0 1rem;
+      font-size: 1.7rem;
+      line-height: 1.2;
+    }
+
+    .document-center .document-center__filters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .document-center .document-center__filter-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .document-center .document-center__filter-item label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .document-center .document-center__filter-item select,
+    .document-center .document-center__filter-item input {
+      min-height: 42px;
+      padding: 0.5rem 0.625rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .document-center .document-center__filter-item select:focus,
+    .document-center .document-center__filter-item input:focus,
+    .document-center .document-center__pagination button:focus,
+    .document-center .document-center__download:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .document-center .document-center__list {
+      border-top: 1px solid var(--border);
+    }
+
+    .document-center .document-center__row {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(120px, 160px) minmax(140px, 180px);
+      gap: 1rem;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0;
+    }
+
+    .document-center .document-center__title {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .document-center .document-center__meta {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .document-center .document-center__download {
+      justify-self: start;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      color: var(--text);
+      background: #fff;
+      font-size: 0.92rem;
+    }
+
+    .document-center .document-center__download:hover {
+      border-color: #9ca3af;
+    }
+
+    .document-center .document-center__pagination {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .document-center .document-center__pagination button {
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0.35rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .document-center .document-center__pagination button[aria-current='page'] {
+      font-weight: 700;
+      text-decoration: underline;
+      border-color: #111827;
+    }
+
+    .document-center .document-center__pagination button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .document-center .document-center__status {
+      min-height: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 989px) {
+      .document-center .document-center__filters {
+        grid-template-columns: 1fr;
+      }
+
+      .document-center .document-center__row {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-width">
+    <section class="document-center" data-section-id="preview">
+      <h1 class="document-center__heading">Document Center Preview</h1>
+
+      <div id="DocumentCenterRoot-preview" class="document-center__root" data-search-enabled="true">
+        <form class="document-center__filters" aria-label="Document filters" onsubmit="return false;">
+          <div class="document-center__filter-item">
+            <label for="DocumentCenterCategory-preview">Category</label>
+            <select id="DocumentCenterCategory-preview" name="category_type" aria-label="Category"></select>
+          </div>
+
+          <div class="document-center__filter-item">
+            <label for="DocumentCenterDocType-preview">Document type</label>
+            <select id="DocumentCenterDocType-preview" name="document_type" aria-label="Document type"></select>
+          </div>
+
+          <div class="document-center__filter-item">
+            <label for="DocumentCenterLanguage-preview">Language</label>
+            <select id="DocumentCenterLanguage-preview" name="language" aria-label="Language"></select>
+          </div>
+
+          <div class="document-center__filter-item document-center__filter-item--search">
+            <label for="DocumentCenterSearch-preview">Search</label>
+            <input
+              id="DocumentCenterSearch-preview"
+              type="search"
+              name="q"
+              placeholder="Search title or keywords"
+              aria-label="Search documents"
+              autocomplete="off"
+            >
+          </div>
+        </form>
+
+        <div id="DocumentCenterStatus-preview" class="document-center__status" role="status" aria-live="polite"></div>
+        <div id="DocumentCenterList-preview" class="document-center__list" aria-live="polite" aria-busy="false"></div>
+        <nav id="DocumentCenterPagination-preview" class="document-center__pagination" aria-label="Document pagination"></nav>
+      </div>
+
+      <script type="application/json" id="DocumentCenterData-preview">
+        [
+          {"id":"quick-start","title":"Quick Start Guide","category_type":4,"document_type":20,"language":"en","updated_at":"2026-01-14","drive_url":"https://example.com/docs/quick-start.pdf","keywords":"install setup getting started"},
+          {"id":"installer-manual","title":"Installer Manual","category_type":4,"document_type":20,"language":"en","updated_at":"2026-02-01","drive_url":"https://example.com/docs/installer-manual.pdf","keywords":"installer wiring checklist"},
+          {"id":"warranty","title":"Warranty Terms","category_type":4,"document_type":21,"language":"en","updated_at":"2025-11-25","drive_url":"https://example.com/docs/warranty.pdf","keywords":"warranty legal policy"},
+          {"id":"spec-sheet","title":"Product Spec Sheet","category_type":4,"document_type":20,"language":"en","updated_at":"2026-02-18","drive_url":"https://example.com/docs/spec-sheet.pdf","keywords":"voltage output dimensions"},
+          {"id":"safety-fr","title":"Consignes de securite","category_type":4,"document_type":20,"language":"fr","updated_at":"2026-01-05","drive_url":"https://example.com/docs/safety-fr.pdf","keywords":"securite installation"},
+          {"id":"api-guide","title":"API Integration Guide","category_type":5,"document_type":22,"language":"en","updated_at":"2026-02-22","drive_url":"https://example.com/docs/api-guide.pdf","keywords":"api developer integration"},
+          {"id":"maintenance","title":"Maintenance Checklist","category_type":4,"document_type":20,"language":"en","updated_at":"2026-01-28","drive_url":"https://example.com/docs/maintenance.pdf","keywords":"maintenance operations monthly"},
+          {"id":"faq","title":"Support FAQ","category_type":4,"document_type":20,"language":"en","updated_at":"2025-12-12","drive_url":"https://example.com/docs/faq.pdf","keywords":"support faq troubleshooting"},
+          {"id":"datasheet-v2","title":"Battery Datasheet v2","category_type":4,"document_type":20,"language":"en","updated_at":"2026-02-10","drive_url":"https://example.com/docs/datasheet-v2.pdf","keywords":"battery chemistry capacity"},
+          {"id":"commissioning","title":"Commissioning Guide","category_type":4,"document_type":20,"language":"en","updated_at":"2026-01-20","drive_url":"https://example.com/docs/commissioning.pdf","keywords":"commission startup"},
+          {"id":"release-notes","title":"Release Notes 3.4","category_type":4,"document_type":20,"language":"en","updated_at":"2026-02-27","drive_url":"https://example.com/docs/release-notes-34.pdf","keywords":"firmware release notes"},
+          {"id":"quick-start-es","title":"Guia de Inicio Rapido","category_type":4,"document_type":20,"language":"es","updated_at":"2026-01-08","drive_url":"https://example.com/docs/quick-start-es.pdf","keywords":"inicio instalacion"}
+        ]
+      </script>
+
+      <script type="application/json" id="DocumentCenterConfig-preview">
+        {
+          "sectionId": "preview",
+          "defaults": {
+            "category_type": 4,
+            "document_type": 20,
+            "language": "en",
+            "page_no": 1,
+            "page_size": 10,
+            "q": ""
+          },
+          "enable_search": true,
+          "options": {
+            "category_type": [
+              {"label":"Homeowner","value":4},
+              {"label":"Installer","value":5}
+            ],
+            "document_type": [
+              {"label":"Manuals","value":20},
+              {"label":"Policies","value":21},
+              {"label":"Developer","value":22}
+            ],
+            "language": [
+              {"label":"English","value":"en"},
+              {"label":"French","value":"fr"},
+              {"label":"Spanish","value":"es"}
+            ]
+          }
+        }
+      </script>
+    </section>
+  </div>
+
+  <script src="../assets/document-center.js" defer></script>
+</body>
+</html>
